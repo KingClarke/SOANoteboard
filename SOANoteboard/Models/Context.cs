@@ -8,6 +8,6 @@ namespace SOANoteboard.Models
         {
         }
 
-        public DbSet<Item> Items { get; set; }
+        public DbSet<Item> Items => Set<Item>();
     }
 }
