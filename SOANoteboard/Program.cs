@@ -1,5 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using SOANoteboard.Models;
+using SOANoteboard.Interfaces;
+using SOANoteboard.Middleware;
+using SOANoteboard.Repositories;
+using SOANoteboard.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,8 +14,12 @@ var connectionString = builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("Connection string 'Default' is missing.");
 
 builder.Services.AddDbContext<Context>(options => options.UseSqlite(connectionString));
+builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+builder.Services.AddScoped<IProjectService, ProjectService>();
 
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
