@@ -38,6 +38,16 @@ namespace SOANoteboard.Models
                 .WithMany(c => c.Tasks)
                 .HasForeignKey(t => t.CategoryId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            // Temporary demo owner so projects have someone to belong to
+            modelBuilder.Entity<User>().HasData(new User
+            {
+                Id = 1,
+                Email = "demo@noteboard.local",
+                DisplayName = "Demo User",
+                PasswordHash = "PLACEHOLDER",
+                CreatedAt = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero)
+            });
         }
 
     }
