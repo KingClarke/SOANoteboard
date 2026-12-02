@@ -12,11 +12,11 @@ namespace SOANoteboard.Dtos
 
     // What the client sends to create a project
     public record CreateProjectDto(
-        [property: Required, MaxLength(100)] string Name,
-        [property: MaxLength(500)] string? Description);
+        [Required, MaxLength(100)] string Name,
+        [MaxLength(500)] string? Description);
 
     // What the client sends to replace a project
     public record UpdateProjectDto(
-        [property: Required, MaxLength(100)] string Name,
-        [property: MaxLength(500)] string? Description);
+        [Required, MaxLength(100)] string Name,
+        [MaxLength(500)] string? Description);
 }
