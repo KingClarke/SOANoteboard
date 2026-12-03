@@ -1,11 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SOANoteboard.Dtos;
 using SOANoteboard.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SOANoteboard.Controllers
 {
     [ApiController]
     [Route("api/categories")]
+    [Authorize]
     public class CategoriesController : ControllerBase
     {
         private readonly ICategoryService _categories;

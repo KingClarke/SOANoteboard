@@ -68,6 +68,21 @@ namespace SOANoteboard.Services
             await _users.DeleteAsync(user, ct);
         }
 
+        public async Task<UserReadDto?> VerifyCredentialsAsync(string email, string password, CancellationToken ct = default)
+        {
+            var user = await _users.FindByEmailAsync(email, ct);
+
+            if (user is null)
+                return null;
+
+            var result = _hasher.VerifyHashedPassword(user, user.PasswordHash, password);
+
+            if (result == PasswordVerificationResult.Failed)
+                return null;
+
+            return ToReadDto(user);
+        }
+
         private static UserReadDto ToReadDto(User u) =>
             new(u.Id, u.Email, u.DisplayName, u.CreatedAt, u.Projects.Count);
     }

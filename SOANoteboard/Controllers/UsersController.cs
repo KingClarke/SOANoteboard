@@ -1,11 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SOANoteboard.Dtos;
 using SOANoteboard.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SOANoteboard.Controllers
 {
     [ApiController]
     [Route("api/users")]
+    [Authorize]
+
     public class UsersController : ControllerBase
     {
         private readonly IUserService _users;
