@@ -10,10 +10,10 @@ namespace SOANoteboard.Dtos
         int ProjectCount);
 
     public record CreateUserDto(
-        [property: Required, EmailAddress, MaxLength(200)] string Email,
-        [property: Required, MaxLength(100)] string DisplayName,
-        [property: Required, MinLength(8), MaxLength(100)] string Password);
+        [ Required, EmailAddress, MaxLength(200)] string Email,
+        [ Required, MaxLength(100)] string DisplayName,
+        [ Required, MinLength(8), MaxLength(100)] string Password);
 
     public record UpdateUserDto(
-        [property: Required, MaxLength(100)] string DisplayName);
+        [ Required, MaxLength(100)] string DisplayName);
 }
