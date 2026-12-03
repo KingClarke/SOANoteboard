@@ -40,7 +40,7 @@ namespace SOANoteboard.Services
             var task = new TaskItem
             {
                 ProjectId = projectId,
-                Title = dto.Title,
+                Title = dto.Title.Trim(),
                 DueDate = dto.DueDate,
                 CategoryId = dto.CategoryId,
                 IsComplete = false,
@@ -57,7 +57,7 @@ namespace SOANoteboard.Services
             var task = await GetTaskInProjectAsync(projectId, id, ct);
             await EnsureCategoryExistsAsync(dto.CategoryId, ct);
 
-            task.Title = dto.Title;
+            task.Title = dto.Title.Trim();
             task.DueDate = dto.DueDate;
             task.CategoryId = dto.CategoryId;
             task.IsComplete = dto.IsComplete;
