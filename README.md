@@ -180,11 +180,7 @@ Requirements: .NET 10 SDK.
 # 1. Restore packages
 dotnet restore
 
-# 2. Create the database and apply migrations
-cd SOANoteboard
-dotnet ef database update
-
-# 3. Run
+# 2. Run
 dotnet run
 ```
 
